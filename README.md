@@ -1,2 +1,41 @@
-# jorte2icalendar
-JorteカレンダーからエクスポートされたCSVファイルをiCalendar形式（ICSファイル）に変換するPythonスクリプト。GoogleカレンダーやOutlookなどのカレンダーアプリケーションで利用可能なICSファイルを生成します。A Python script to convert CSV files exported from Jorte Calendar into iCalendar (ICS) format. The generated ICS files can be imported into calendar applications such as Google Calendar and Outlook.
+# Jorte2iCal Converter
+
+JorteカレンダーからエクスポートされたCSVファイルを、iCalendar形式（ICSファイル）に変換するPythonスクリプトです。変換されたICSファイルは、GoogleカレンダーやOutlookなどのカレンダーアプリケーションにインポートできます。
+
+## 特徴
+
+- **Jorteカレンダー対応**: Jorteカレンダーのエクスポート形式に準拠。
+- **繰り返しイベントのサポート**: RRULEを解析して繰り返しイベントを生成。
+- **タイムゾーン対応**: イベントごとのタイムゾーンを正確に処理。
+- **リマインダー対応**: イベントにリマインダーを追加可能。
+- **例外処理**: 繰り返しイベントの例外や変更を適切に処理。
+
+## 必要な環境
+```bash
+pip install icalendar pytz
+```
+
+## 使用方法
+
+1. **JorteカレンダーからCSVをエクスポート**  
+   JorteカレンダーアプリからスケジュールをCSV形式でエクスポートします。
+
+1. **スクリプトの設定**  
+   スクリプト内の以下の変数を編集して、入力CSVファイルと出力ICSファイルのパスを指定します：
+   ```python
+   CSV_FILE = "calendar.csv"  # 入力CSVファイル
+   ICS_FILE = "calendar.ics"  # 出力ICSファイル
+
+1. **スクリプトを実行**  
+   ```bash
+   python jorte2icalendar.py
+   ```
+
+1. **ICSファイルをインポート**  
+   生成されたICSファイルをGoogleカレンダーやOutlookなどのカレンダーアプリケーションにインポートします。
+
+## 注意事項
+
+- スクリプトはJorteカレンダーのエクスポート形式に特化しています。他の形式には対応していません。
+- 入力CSVファイルのフォーマットが正確であることを確認してください。
+- 本スクリプトおよびその出力の使用は自己責任でお願いいたします。作者は一切の責任を負いかねます。
